@@ -13,10 +13,10 @@ LOG_PATTERN = re.compile(
 )
 
 SIGNATURES = {
-    "Path Traversal (T1190)": re.compile(r'(\.\./|%2e%2e|%252e%252e|/etc/passwd|win\.ini)', re.I),
-    "SQL Injection Probe (T1190)": re.compile(r'(union\s+select|or\s+1=1|%27|\'|--|sleep\(|benchmark\()', re.I),
-    "XSS Probe (T1190)": re.compile(r'(<script|%3cscript|onerror=|onload=|alert\()', re.I),
-    "Command Injection Probe (T1190)": re.compile(r'(;\s*id\b|\|\s*whoami|&&\s*cat\b|%3b)', re.I),
+    "Path Traversal (T1190)": re.compile(r'(\.\./|%2e%2e|%252e%252e|/etc/passwd|win\.ini)', re.IGNORECASE),
+    "SQL Injection Probe (T1190)": re.compile(r'(union\s+select|or\s+1=1|%27|\'|--|sleep\(|benchmark\()', re.IGNORECASE),
+    "XSS Probe (T1190)": re.compile(r'(<script|%3cscript|onerror=|onload=|alert\()', re.IGNORECASE),
+    "Command Injection Probe (T1190)": re.compile(r'(;\s*id\b|\|\s*whoami|&&\s*cat\b|%3b)', re.IGNORECASE),
 }
 
 def audit_lines(lines, scan_threshold=20, auth_threshold=10):
