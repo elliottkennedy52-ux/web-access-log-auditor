@@ -2,7 +2,6 @@
 """Web Access Log Auditor - Detects Recon Bursts, SQLi, XSS, LFI, and Brute Force."""
 
 import argparse
-from contextlib import nullcontext
 import json
 import re
 import sys
@@ -78,9 +77,11 @@ def main():
     parser.add_argument("--json", action="store_true", help="Output findings as structured JSON")
     args = parser.parse_args()
 
-    cm = nullcontext(sys.stdin) if args.logfile == "-" else open(args.logfile, "r", encoding="utf-8", errors="ignore")
-    with cm as stream:
-        results = audit_lines(stream, args.scan_threshold, args.auth_threshold)
+    if args.logfile == "-":
+        results = audit_lines(sys.stdin, args.scan_threshold, args.auth_threshold)
+    else:
+        with open(args.logfile, "r", encoding="utf-8", errors="ignore") as stream:
+            results = audit_lines(stream, args.scan_threshold, args.auth_threshold)
 
     if args.json:
         print(json.dumps(results, indent=2))
